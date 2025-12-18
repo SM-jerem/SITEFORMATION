@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FormaPro - Formations d'Excellence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #e94560;
+            --accent-light: #ff6b8a;
+            --gold: #d4af37;
+            --text: #2d3436;
+            --text-light: #636e72;
+            --bg: #ffffff;
+            --bg-alt: #f8f9fa;
+            --card-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text);
+            line-height: 1.7;
+            overflow-x: hidden;
+            background: var(--bg);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1.5rem 0;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .cta-btn-nav {
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(233, 69, 96, 0.3);
+        }
+
+        .cta-btn-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(233, 69, 96, 0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 90px;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 50%, #f1f3f5 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(233, 69, 96, 0.1) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-30px, 30px) rotate(5deg); }
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 3rem;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            animation: fadeInLeft 1s ease-out;
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(233, 69, 96, 0.1), rgba(255, 107, 138, 0.1));
+            color: var(--accent);
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(233, 69, 96, 0.2);
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            letter-spacing: -2px;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            display: inline-block;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+            max-width: 550px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            color: white;
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 30px rgba(233, 69, 96, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(233, 69, 96, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary);
+            padding: 1.2rem 3rem;
+            border: 2px solid var(--primary);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 0.5rem;
+        }
+
+        .hero-image {
+            position: relative;
+            animation: fadeInRight 1s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .hero-card {
+            background: white;
+            border-radius: 30px;
+            padding: 3rem;
+            box-shadow: var(--card-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light), var(--gold));
+        }
+
+        .hero-card-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .hero-card-content ul {
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .hero-card-content li {
+            padding: 1rem 0;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .hero-card-content li:last-child {
+            border-bottom: none;
+        }
+
+        .check-icon {
+            width: 24px;
+            height: 24px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        /* Formations Section */
+        .formations {
+            padding: 8rem 3rem;
+            background: var(--bg);
+        }
+
+        .section-header {
+            max-width: 800px;
+            margin: 0 auto 5rem;
+            text-align: center;
+        }
+
+        .section-label {
+            color: var(--accent);
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            line-height: 1.8;
+        }
+
+        .formations-grid {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 3rem;
+        }
+
+        .formation-card {
+            background: white;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .formation-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.12);
+        }
+
+        .formation-image {
+            height: 240px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            position: relative;
+            overflow: hidden;
+        }
+
+        .formation-card:nth-child(1) .formation-image {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+
+        .formation-card:nth-child(2) .formation-image {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+        }
+
+        .formation-card:nth-child(3) .formation-image {
+            background: linear-gradient(135deg, #4facfe, #00f2fe);
+        }
+
+        .formation-card:nth-child(4) .formation-image {
+            background: linear-gradient(135deg, #43e97b, #38f9d7);
+        }
+
+        .formation-card:nth-child(5) .formation-image {
+            background: linear-gradient(135deg, #fa709a, #fee140);
+        }
+
+        .formation-card:nth-child(6) .formation-image {
+            background: linear-gradient(135deg, #30cfd0, #330867);
+        }
+
+        .formation-badge {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--accent);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .formation-content {
+            padding: 2.5rem;
+        }
+
+        .formation-category {
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .formation-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .formation-description {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .formation-meta {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        .formation-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .formation-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .formation-price span {
+            font-size: 1rem;
+            color: var(--text-light);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 400;
+        }
+
+        .btn-formation {
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            color: white;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-formation:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(233, 69, 96, 0.3);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 8rem 3rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .features::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -20%;
+            width: 100%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.05) 0%, transparent 70%);
+            animation: float 25s ease-in-out infinite;
+        }
+
+        .features-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .features .section-label {
+            color: var(--accent-light);
+        }
+
+        .features .section-title,
+        .features .section-subtitle {
+            color: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 5rem;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 2.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .feature-item:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            font-size: 2rem;
+        }
+
+        .feature-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .feature-description {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.7;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            padding: 8rem 3rem;
+            background: var(--bg-alt);
+        }
+
+        .testimonials-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 5rem;
+        }
+
+        .testimonial-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 25px;
+            box-shadow: var(--card-shadow);
+            position: relative;
+        }
+
+        .testimonial-quote {
+            font-size: 4rem;
+            font-family: 'Playfair Display', serif;
+            color: var(--accent);
+            opacity: 0.2;
+            position: absolute;
+            top: 1rem;
+            left: 2rem;
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text);
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .author-info h4 {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+        }
+
+        .author-info p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .stars {
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 8rem 3rem;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: float 20s ease-in-out infinite reverse;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .cta-section p {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            opacity: 0.95;
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--accent);
+            padding: 1.3rem 3.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-white:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 5rem 3rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-brand {
+            max-width: 350px;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--accent-light), white);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .footer-brand p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-link {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        .footer-section h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-light);
+        }
+
+        .footer-bottom {
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Animations on Scroll */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                padding: 0 1.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                margin-top: 80px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                text-align: center;
+                justify-content: center;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .formations-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .formations,
+            .features,
+            .testimonials,
+            .cta-section {
+                padding: 4rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">FormaPro</div>
+            <ul class="nav-links">
+                <li><a href="#formations">Formations</a></li>
+                <li><a href="#avantages">Avantages</a></li>
+                <li><a href="#temoignages">Témoignages</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <a href="#commencer" class="cta-btn-nav">Commencer</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <span class="hero-badge">🎓 Certification Reconnue</span>
+                <h1>
+                    Transformez votre<br>
+                    <span class="highlight">carrière</span> avec nos<br>
+                    formations d'élite
+                </h1>
+                <p>
+                    Accédez à des formations premium conçues par des experts du secteur. 
+                    Développez vos compétences et boostez votre carrière avec des contenus 
+                    de qualité exceptionnelle.
+                </p>
+                <div class="hero-cta">
+                    <a href="#formations" class="btn-primary">
+                        Découvrir les formations
+                        <span>→</span>
+                    </a>
+                    <a href="#demo" class="btn-secondary">Démo gratuite</a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">15k+</span>
+                        <span class="stat-label">Étudiants formés</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">98%</span>
+                        <span class="stat-label">Taux de satisfaction</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">50+</span>
+                        <span class="stat-label">Formations disponibles</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <div class="hero-card">
+                    <div class="hero-card-content">
+                        <h3>Pourquoi nous choisir ?</h3>
+                        <ul>
+                            <li>
+                                <div class="check-icon">✓</div>
+                                <span>Formateurs experts avec 10+ ans d'expérience</span>
+                            </li>
+                            <li>
+                                <div class="check-icon">✓</div>
+                                <span>Certificats reconnus par l'industrie</span>
+                            </li>
+                            <li>
+                                <div class="check-icon">✓</div>
+                                <span>Accompagnement personnalisé 7j/7</span>
+                            </li>
+                            <li>
+                                <div class="check-icon">✓</div>
+                                <span>Accès illimité à vie aux contenus</span>
+                            </li>
+                            <li>
+                                <div class="check-icon">✓</div>
+                                <span>Projets pratiques et cas réels</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formations Section -->
+    <section id="formations" class="formations">
+        <div class="section-header">
+            <div class="section-label">Nos Formations</div>
+            <h2 class="section-title">Catalogue de formations premium</h2>
+            <p class="section-subtitle">
+                Des programmes complets adaptés à tous les niveaux, du débutant à l'expert. 
+                Chaque formation inclut vidéos HD, exercices pratiques et certification.
+            </p>
+        </div>
+
+        <div class="formations-grid">
+            <!-- Formation 1 -->
+            <div class="formation-card fade-in">
+                <div class="formation-image">
+                    <span class="formation-badge">Bestseller</span>
+                </div>
+                <div class="formation-content">
+                    <div class="formation-category">Développement Web</div>
+                    <h3 class="formation-title">Développeur Full-Stack JavaScript</h3>
+                    <p class="formation-description">
+                        Maîtrisez React, Node.js, MongoDB et devenez un développeur complet recherché par les entreprises.
+                    </p>
+                    <div class="formation-meta">
+                        <div class="meta-item">
+                            <span>⏱️</span>
+                            <span>42 heures</span>
+                        </div>
+                        <div class="meta-item">
+                            <span>📚</span>
+                            <span>156 leçons</span>
+                        </div>
+                        <div class="meta-item">
+                            <span>👥</span>
+                            <span>2.5k étudiants</span>
+                        </div>
+                    </div>
+                    <div class="formation-footer">
+                        <div class="formation-price">
+                            997€ <span>TTC</span>
+                        </div>
+                        <button class="btn-formation">S'inscrire</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formation 2 -->
+            <div class="formation-card fade-in">
+                <div class="formation-image">
+                    <span class="formation-badge">Nouveau</span>
+                </div>
+                <div class="formation-content">
+                    <div class="formation-category">Data Science</div>
+                    <h3 class="formation-title">Data Analyst & Intelligence Artificielle</h3>
+                    <p class="formation-description">
+                        Python, Machine Learning, Data Visualization - De zéro à expert en analyse de données.
+                    </p>
+                    <div class="formation-meta">
+                        <div class="meta-item">
+                            <span>⏱️</span>
+                            <span>38 heures</span>
+                        </div>
+                        <div class="meta-item">
+                            <span>📚</span>
+                            <span>128 leçons</span>
+                        </div>
+                        <div class="meta-item">
+                            <span>👥</span>
+                            <span>1.8k étudiants</span>
+                        </div>
+                    </div>
+                    <div class="formation-footer">
+                        <div class="formation-price">
+                            1,197€ <span>TTC</span>
+                        </div>
+                        <button class="btn-formation">S'inscrire</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formation 3 -->
+            <div class="formation-card fade-in">
+                <div class="formation-image">
+                    <span class="formation-badge">Populaire</span>
+                </div>
+                <div class="formation-content">
+                    <div class="formation-category">Design UX/UI</div>
+                    <h3 class="formation-title">Designer UX/UI Professionnel</h3>
+                    <p class="formation-description">
+                        Figma, Prototypage, Design Systems - Créez des expériences utilisateur exceptionnelles.
+                    </p>
+                    <div class="formation-meta">
+                        <div class="meta-item">
+                            <span>⏱️</span>
+                            <span>35 heures</span>
+                        </div>
+                        <div class="meta-item">
+                            <span>📚</span>
+                            <span>142 leçons</span>
+                        </div>
+                        <div class="meta-item">
+                            <span>👥</span>
+                            <span>3.2k étudiants</span>
+                        </div>
+                    </div>
+                    <div class="formation-footer">
+                        <div class="formation-price">
+                            897€ <span>TTC</span>
+                        </div>
+                        <button class="btn-formation">S'inscrire</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formation 4 -->
+            <div class="formation-card fade-in">
+                <div class="formation-image">
+                    <span class="formation-badge">Certification</span>
+                </div>
+                <div class="formation-content">
+                    <div class="formation-category">Marketing Digital</div>
+                    <h3 class="formation-title">Expert Marketing Digital</h3>
+                    <p class="formation-description">
+                        SEO, SEA, Social Media, Email Marketing - Devenez un expert du marketing numérique.
+                    </p>
+                    <div class="formation-meta">
+                        <div class="meta-item">
+                            <span>⏱️</span>
+                            <span>28 heures</span>
+                        </div>
+                        <div class="meta-item">
+                            <span>📚</span>
+                            <span>98 leçons</span>
+                        </div>
+                        <div class="meta-item">
+                            <span>👥</span>
+                            <span>4.1k étudiants</span>
+                        </div>
+                    </div>
+                    <div class="formation-footer">
+                        <div class="formation-price">
+                            797€ <span>TTC</span>
+                        </div>
+                        <button class="btn-formation">S'inscrire</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formation 5 -->
+            <div class="formation-card fade-in">
+                <div class="formation-image">
+                    <span class="formation-badge">Premium</span>
+                </div>
+                <div class="formation-content">
+                    <div class="formation-category">Cybersécurité</div>
+                    <h3 class="formation-title">Expert en Cybersécurité</h3>
+                    <p class="formation-description">
+                        Ethical Hacking, Pentesting, Security Analysis - Protégez les systèmes informatiques.
+                    </p>
+                    <div class="formation-meta">
+                        <div class="meta-item">
+                            <span>⏱️</span>
+                            <span>45 heures</span>
+                        </div>
+                        <div class="meta-item">
+                            <span>📚</span>
+                            <span>168 leçons</span>
+                        </div>
+                        <div class="meta-item">
+                            <span>👥</span>
+                            <span>1.5k étudiants</span>
+                        </div>
+                    </div>
+                    <div class="formation-footer">
+                        <div class="formation-price">
+                            1,497€ <span>TTC</span>
+                        </div>
+                        <button class="btn-formation">S'inscrire</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Formation 6 -->
+            <div class="formation-card fade-in">
+                <div class="formation-image">
+                    <span class="formation-badge">Tendance</span>
+                </div>
+                <div class="formation-content">
+                    <div class="formation-category">Business</div>
+                    <h3 class="formation-title">Entrepreneuriat & Startup</h3>
+                    <p class="formation-description">
+                        Créez, développez et scalez votre entreprise avec les stratégies des meilleurs entrepreneurs.
+                    </p>
+                    <div class="formation-meta">
+                        <div class="meta-item">
+                            <span>⏱️</span>
+                            <span>32 heures</span>
+                        </div>
+                        <div class="meta-item">
+                            <span>📚</span>
+                            <span>112 leçons</span>
+                        </div>
+                        <div class="meta-item">
+                            <span>👥</span>
+                            <span>2.9k étudiants</span>
+                        </div>
+                    </div>
+                    <div class="formation-footer">
+                        <div class="formation-price">
+                            697€ <span>TTC</span>
+                        </div>
+                        <button class="btn-formation">S'inscrire</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="avantages" class="features">
+        <div class="features-container">
+            <div class="section-header">
+                <div class="section-label">Pourquoi FormaPro</div>
+                <h2 class="section-title">Une expérience d'apprentissage inégalée</h2>
+                <p class="section-subtitle">
+                    Nous avons conçu une plateforme qui va au-delà des cours traditionnels. 
+                    Chaque détail est pensé pour maximiser votre progression.
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-item fade-in">
+                    <div class="feature-icon">🎓</div>
+                    <h3 class="feature-title">Formateurs d'élite</h3>
+                    <p class="feature-description">
+                        Apprenez auprès de professionnels reconnus qui travaillent dans les plus grandes entreprises tech.
+                    </p>
+                </div>
+
+                <div class="feature-item fade-in">
+                    <div class="feature-icon">📱</div>
+                    <h3 class="feature-title">Accès multiplateforme</h3>
+                    <p class="feature-description">
+                        Apprenez où vous voulez, quand vous voulez. Sur ordinateur, tablette ou smartphone.
+                    </p>
+                </div>
+
+                <div class="feature-item fade-in">
+                    <div class="feature-icon">🏆</div>
+                    <h3 class="feature-title">Certification officielle</h3>
+                    <p class="feature-description">
+                        Obtenez des certificats reconnus par l'industrie qui valoriseront votre CV et votre profil LinkedIn.
+                    </p>
+                </div>
+
+                <div class="feature-item fade-in">
+                    <div class="feature-icon">💬</div>
+                    <h3 class="feature-title">Communauté active</h3>
+                    <p class="feature-description">
+                        Rejoignez une communauté de 15 000+ apprenants motivés. Partagez, collaborez, progressez ensemble.
+                    </p>
+                </div>
+
+                <div class="feature-item fade-in">
+                    <div class="feature-icon">🚀</div>
+                    <h3 class="feature-title">Projets réels</h3>
+                    <p class="feature-description">
+                        Construisez un portfolio impressionnant avec des projets concrets inspirés de vraies entreprises.
+                    </p>
+                </div>
+
+                <div class="feature-item fade-in">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">Support premium</h3>
+                    <p class="feature-description">
+                        Une équipe dédiée répond à vos questions en moins de 2h. Vous n'êtes jamais seul dans votre apprentissage.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="temoignages" class="testimonials">
+        <div class="testimonials-container">
+            <div class="section-header">
+                <div class="section-label">Témoignages</div>
+                <h2 class="section-title">Ce que disent nos étudiants</h2>
+                <p class="section-subtitle">
+                    Plus de 15 000 professionnels ont transformé leur carrière grâce à nos formations.
+                </p>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-quote">"</div>
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">
+                        La formation Full-Stack a complètement changé ma vie professionnelle. En 6 mois, 
+                        je suis passé de débutant à développeur junior dans une startup tech parisienne. 
+                        Les projets pratiques sont exceptionnels !
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MR</div>
+                        <div class="author-info">
+                            <h4>Marc Rousseau</h4>
+                            <p>Développeur chez Scaleway</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-quote">"</div>
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">
+                        Les formateurs sont incroyables ! Le contenu est toujours à jour avec les dernières 
+                        technologies. J'ai doublé mon salaire après avoir obtenu ma certification. 
+                        Un investissement qui vaut chaque euro.
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SD</div>
+                        <div class="author-info">
+                            <h4>Sarah Dubois</h4>
+                            <p>Data Analyst chez BlaBlaCar</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card fade-in">
+                    <div class="testimonial-quote">"</div>
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">
+                        La meilleure plateforme de formation que j'ai testée. Le support est ultra-réactif, 
+                        la communauté est bienveillante et les ressources sont d'une qualité professionnelle. 
+                        Je recommande les yeux fermés !
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">LM</div>
+                        <div class="author-info">
+                            <h4>Lucas Martin</h4>
+                            <p>UX Designer chez Doctolib</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="commencer" class="cta-section">
+        <div class="cta-content">
+            <h2>Prêt à transformer votre carrière ?</h2>
+            <p>
+                Rejoignez 15 000+ professionnels qui ont déjà fait le choix de l'excellence. 
+                Commencez votre formation dès aujourd'hui.
+            </p>
+            <a href="#formations" class="btn-white">Voir toutes les formations</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <div class="footer-logo">FormaPro</div>
+                    <p>
+                        Nous créons des formations premium qui transforment des passionnés 
+                        en professionnels reconnus. Excellence, innovation et accompagnement personnalisé.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">f</a>
+                        <a href="#" class="social-link">𝕏</a>
+                        <a href="#" class="social-link">in</a>
+                        <a href="#" class="social-link">▶</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Formations</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Développement Web</a></li>
+                        <li><a href="#">Data Science</a></li>
+                        <li><a href="#">Design UX/UI</a></li>
+                        <li><a href="#">Marketing Digital</a></li>
+                        <li><a href="#">Cybersécurité</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Entreprise</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">À propos</a></li>
+                        <li><a href="#">Nos formateurs</a></li>
+                        <li><a href="#">Carrières</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Centre d'aide</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Conditions d'utilisation</a></li>
+                        <li><a href="#">Politique de confidentialité</a></li>
+                        <li><a href="#">Mentions légales</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2024 FormaPro. Tous droits réservés. Créé avec passion pour l'excellence.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add stagger effect to formation cards
+        const cards = document.querySelectorAll('.formation-card');
+        cards.forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+        });
+    </script>
+</body>
+</html>
